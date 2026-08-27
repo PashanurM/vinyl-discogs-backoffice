@@ -1,0 +1,81 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Product",
+    "description": "Vinyl catalog sheet. Not the copy you sell."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant",
+      "inversedBy": "products",
+      "required": true
+    },
+    "productType": {
+      "type": "enumeration",
+      "enum": ["vinyl"],
+      "default": "vinyl",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    },
+    "artist": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "text"
+    },
+    "label": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "year": {
+      "type": "integer",
+      "min": 1900,
+      "max": 2100
+    },
+    "country": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "format": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "catalogNumber": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "barcode": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "discogsReleaseId": {
+      "type": "string",
+      "maxLength": 32
+    },
+    "discogsMasterId": {
+      "type": "string",
+      "maxLength": 32
+    },
+    "sellableUnits": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::sellable-unit.sellable-unit",
+      "mappedBy": "product"
+    }
+  }
+}

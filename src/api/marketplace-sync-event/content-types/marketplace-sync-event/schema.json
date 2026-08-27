@@ -1,0 +1,69 @@
+{
+  "kind": "collectionType",
+  "collectionName": "marketplace_sync_events",
+  "info": {
+    "singularName": "marketplace-sync-event",
+    "pluralName": "marketplace-sync-events",
+    "displayName": "Marketplace Sync Event",
+    "description": "What we did on Discogs: search, completeness check, publish, local stock."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant",
+      "inversedBy": "marketplaceSyncEvents",
+      "required": true
+    },
+    "channel": {
+      "type": "enumeration",
+      "enum": ["discogs"],
+      "default": "discogs",
+      "required": true
+    },
+    "action": {
+      "type": "enumeration",
+      "enum": [
+        "search_release",
+        "check_completeness",
+        "publish_listing",
+        "mark_local_out_of_stock"
+      ],
+      "required": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["success", "failed", "skipped"],
+      "required": true
+    },
+    "product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product"
+    },
+    "sellableUnit": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::sellable-unit.sellable-unit"
+    },
+    "channelListing": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::channel-listing.channel-listing"
+    },
+    "message": {
+      "type": "text"
+    },
+    "technicalPayload": {
+      "type": "json"
+    },
+    "occurredAt": {
+      "type": "datetime",
+      "required": true
+    }
+  }
+}

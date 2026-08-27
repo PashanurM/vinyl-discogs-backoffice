@@ -1,0 +1,60 @@
+{
+  "kind": "collectionType",
+  "collectionName": "channel_listings",
+  "info": {
+    "singularName": "channel-listing",
+    "pluralName": "channel-listings",
+    "displayName": "Channel Listing",
+    "description": "Discogs listing linked to a sellable unit."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant",
+      "inversedBy": "channelListings",
+      "required": true
+    },
+    "sellableUnit": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::sellable-unit.sellable-unit",
+      "inversedBy": "channelListings",
+      "required": true
+    },
+    "channel": {
+      "type": "enumeration",
+      "enum": ["discogs"],
+      "default": "discogs",
+      "required": true
+    },
+    "externalListingId": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "externalUrl": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["not_published", "pending", "published", "failed", "removed", "sync_error"],
+      "default": "not_published",
+      "required": true
+    },
+    "publishedPrice": {
+      "type": "decimal",
+      "min": 0
+    },
+    "lastSyncedAt": {
+      "type": "datetime"
+    },
+    "lastErrorMessage": {
+      "type": "text"
+    }
+  }
+}

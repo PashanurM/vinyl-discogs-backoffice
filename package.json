@@ -1,0 +1,46 @@
+{
+  "name": "vinyl-discogs-backoffice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Strapi backoffice for vinyl stock and Discogs listings.",
+  "scripts": {
+    "build": "strapi build",
+    "console": "strapi console",
+    "deploy": "strapi deploy",
+    "dev": "strapi develop",
+    "develop": "strapi develop",
+    "start": "strapi start",
+    "strapi": "strapi",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo": "powershell -ExecutionPolicy Bypass -File scripts/demo-workflow.ps1",
+    "upgrade": "npx @strapi/upgrade latest",
+    "upgrade:dry": "npx @strapi/upgrade latest --dry"
+  },
+  "dependencies": {
+    "@strapi/database": "5.52.2",
+    "@strapi/plugin-cloud": "5.52.2",
+    "@strapi/plugin-users-permissions": "5.52.2",
+    "@strapi/strapi": "5.52.2",
+    "pg": "8.20.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.30.3",
+    "styled-components": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5",
+    "vitest": "^3.2.7"
+  },
+  "engines": {
+    "node": ">=20.0.0 <=26.x.x",
+    "npm": ">=6.0.0"
+  },
+  "strapi": {
+    "uuid": "1ff6c81e-5e7b-4a52-bf2e-4827433dbedc",
+    "installId": "946f8e576c5f21ed81331d2ec56697be972af130c618a2b0a3e180159bb3fdbe"
+  }
+}
